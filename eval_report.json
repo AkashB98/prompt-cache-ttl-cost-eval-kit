@@ -1,0 +1,149 @@
+{
+  "claim": "how much of a Claude-style bill is cache rebuilds, and when keepalive stops paying",
+  "headline_crossover_by_pattern": [
+    {
+      "break_even_pings": 46.386,
+      "crossover_pause_minutes": 185.5441,
+      "interpretation": "no benefit: pauses are already within the 5-minute TTL, so the baseline hits and any ping is pure overhead",
+      "mean_pause_minutes": 2.1813,
+      "mean_prefix_tokens": 12907.4167,
+      "pattern": "rapid",
+      "pauses_above_crossover": 0
+    },
+    {
+      "break_even_pings": 46.9799,
+      "crossover_pause_minutes": 187.9196,
+      "interpretation": "pays off: every pause is below the crossover pause",
+      "mean_pause_minutes": 19.3324,
+      "mean_prefix_tokens": 13072.6667,
+      "pattern": "bursty",
+      "pauses_above_crossover": 0
+    },
+    {
+      "break_even_pings": 48.3033,
+      "crossover_pause_minutes": 193.2132,
+      "interpretation": "does not pay off for long pauses: pauses above the crossover cost more in pings than the rebuild they avoid",
+      "mean_pause_minutes": 153.8851,
+      "mean_prefix_tokens": 13440.9167,
+      "pattern": "overnight",
+      "pauses_above_crossover": 2
+    }
+  ],
+  "pricing_parameters_illustrative": {
+    "base_cost_per_token": 1.0,
+    "cache_read_multiplier": 0.1,
+    "cache_write_multiplier": 1.25,
+    "ping_interval_minutes": 4.0,
+    "ping_tokens": 256
+  },
+  "results": [
+    {
+      "hit_count": 23,
+      "miss_count": 1,
+      "pattern": "rapid",
+      "ping_cost": 0.0,
+      "ping_count": 0,
+      "rebuild_extra_cost": 6900.0,
+      "rebuild_share_of_bill": 0.14061,
+      "rebuild_write_cost": 7500.0,
+      "strategy": "ttl_5min",
+      "total_cost": 49071.8
+    },
+    {
+      "hit_count": 23,
+      "miss_count": 1,
+      "pattern": "rapid",
+      "ping_cost": 0.0,
+      "ping_count": 0,
+      "rebuild_extra_cost": 6900.0,
+      "rebuild_share_of_bill": 0.14061,
+      "rebuild_write_cost": 7500.0,
+      "strategy": "ttl_60min",
+      "total_cost": 49071.8
+    },
+    {
+      "hit_count": 23,
+      "miss_count": 1,
+      "pattern": "rapid",
+      "ping_cost": 640.0,
+      "ping_count": 2,
+      "rebuild_extra_cost": 6900.0,
+      "rebuild_share_of_bill": 0.1388,
+      "rebuild_write_cost": 7500.0,
+      "strategy": "keepalive",
+      "total_cost": 49711.8
+    },
+    {
+      "hit_count": 0,
+      "miss_count": 18,
+      "pattern": "bursty",
+      "ping_cost": 0.0,
+      "ping_count": 0,
+      "rebuild_extra_cost": 270604.2,
+      "rebuild_share_of_bill": 0.893133,
+      "rebuild_write_cost": 294135.0,
+      "strategy": "ttl_5min",
+      "total_cost": 302983.0
+    },
+    {
+      "hit_count": 17,
+      "miss_count": 1,
+      "pattern": "bursty",
+      "ping_cost": 0.0,
+      "ping_count": 0,
+      "rebuild_extra_cost": 9200.0,
+      "rebuild_share_of_bill": 0.221267,
+      "rebuild_write_cost": 10000.0,
+      "strategy": "ttl_60min",
+      "total_cost": 41578.8
+    },
+    {
+      "hit_count": 17,
+      "miss_count": 1,
+      "pattern": "bursty",
+      "ping_cost": 23040.0,
+      "ping_count": 72,
+      "rebuild_extra_cost": 9200.0,
+      "rebuild_share_of_bill": 0.142373,
+      "rebuild_write_cost": 10000.0,
+      "strategy": "keepalive",
+      "total_cost": 64618.8
+    },
+    {
+      "hit_count": 0,
+      "miss_count": 12,
+      "pattern": "overnight",
+      "ping_cost": 0.0,
+      "ping_count": 0,
+      "rebuild_extra_cost": 185484.65,
+      "rebuild_share_of_bill": 0.891673,
+      "rebuild_write_cost": 201613.75,
+      "strategy": "ttl_5min",
+      "total_cost": 208018.75
+    },
+    {
+      "hit_count": 3,
+      "miss_count": 9,
+      "pattern": "overnight",
+      "ping_cost": 0.0,
+      "ping_count": 0,
+      "rebuild_extra_cost": 136629.2,
+      "rebuild_share_of_bill": 0.858422,
+      "rebuild_write_cost": 148510.0,
+      "strategy": "ttl_60min",
+      "total_cost": 159163.3
+    },
+    {
+      "hit_count": 11,
+      "miss_count": 1,
+      "pattern": "overnight",
+      "ping_cost": 133440.0,
+      "ping_count": 417,
+      "rebuild_extra_cost": 11500.0,
+      "rebuild_share_of_bill": 0.068667,
+      "rebuild_write_cost": 12500.0,
+      "strategy": "keepalive",
+      "total_cost": 167474.1
+    }
+  ]
+}
